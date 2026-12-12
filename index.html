@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>風林火山属性診断</title>
+<meta name="description" content="欠損とは個性。君、風林火山の言葉を唱えよ。デュエル・マスターズのプレイスタイルを18問で診断。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="デュエマ風林火山属性診断">
+<meta property="og:description" content="欠損とは個性。君、風林火山の言葉を唱えよ。デュエル・マスターズのプレイスタイルを18問で診断。">
+<meta property="og:image" content="https://gachibuto.github.io/WHFMdig/thumb.png">
+<meta property="og:url" content="https://gachibuto.github.io/WHFMdig/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="デュエマ風林火山属性診断">
+<meta name="twitter:description" content="欠損とは個性。君、風林火山の言葉を唱えよ。デュエル・マスターズのプレイスタイルを18問で診断。">
+<meta name="twitter:image" content="https://gachibuto.github.io/WHFMdig/thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap">
+<style>
+/* VOICE 記事サムネイルと同じ世界。黒鉄の地に、極太の漢字が属性色で立つ
+   IDEA 風林火山理論のサムネイル／代表デッキ図版をそのまま診断画面にした
+   PICTURE 六枚の属性タイル。診断後は該当タイルだけが光り、その下に結果が出る
+   COLOUR #111113→#34343a のグラデーション、属性色（風#3fa9f5 林#4cc27a 火#ff5a3c 山#e0a040 陰#a98bff 雷#ffe14a）、UIの差し色は#ffbf1f
+   TYPE Noto Sans JP 900 / 700
+   LAYOUT 題字→タイル→（結果）→問い。600px未満でタイルは3列×2段 */
+:root{color-scheme:dark;--bg:#111113;--ink:#ffffff;--sub:#a6a6ad;--panel:rgba(255,255,255,.08);--panel2:rgba(255,255,255,.14);--line:rgba(255,255,255,.14);--acc:#ffbf1f;--fu:#3fa9f5;--rin:#4cc27a;--ka:#ff5a3c;--zan:#e0a040;--in:#a98bff;--rai:#ffe14a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(135deg,#111113 0%,#232327 60%,#34343a 100%) fixed,#111113;color:var(--ink);font:500 16px/1.7 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip;min-height:100%}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:960px;margin:0 auto}
+button{font:inherit;color:inherit}
+.en{font-weight:900;letter-spacing:.25em;font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(90deg,#000 0%,#3a3a3e 100%)}
+.hero h1{margin:0;font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:.02em}
+.hero .lede{margin:12px 0 0;color:var(--sub);font-weight:700;max-width:36em}
+.camp{display:flex;justify-content:space-between;align-items:flex-end;height:clamp(250px,36vw,380px);margin-top:clamp(28px,4vw,48px);border-bottom:2px solid #fff;overflow:hidden}
+.flag{position:relative;width:clamp(44px,11vw,120px);height:100%;padding-top:10px;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.flag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#fff}
+.flag::after{content:"";position:absolute;left:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff}
+.cloth{margin-left:3px;height:64%;background:#fff;color:#111113;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(30px,6.6vw,76px);line-height:1;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);transition:background .6s,color .6s}
+.flag .en{position:absolute;left:12px;bottom:10px;writing-mode:vertical-rl;font-size:clamp(9px,1.1vw,12px);letter-spacing:.3em;color:rgba(255,255,255,.7);transition:color .6s}
+.flag.on .cloth{background:var(--c);color:#fff}
+.flag.on.rai .cloth{color:#111113}
+.flag.on .en{color:var(--c)}
+.flag.off{transform:translateY(48%);opacity:.2}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <h1>風林火山属性診断</h1>
+    <p class="lede">欠損とは個性。<br>君、風林火山の言葉を唱えよ。</p>
+    <div class="camp" id="camp" aria-label="属性の旗">
+      <div class="flag" data-a="風" style="--c:var(--fu)"><div class="cloth">風</div><span class="en">WIND</span></div>
+      <div class="flag" data-a="林" style="--c:var(--rin)"><div class="cloth">林</div><span class="en">HAYASHI</span></div>
+      <div class="flag" data-a="火" style="--c:var(--ka)"><div class="cloth">火</div><span class="en">FIRE</span></div>
+      <div class="flag" data-a="山" style="--c:var(--zan)"><div class="cloth">山</div><span class="en">MOUNTAIN</span></div>
+      <div class="flag" data-a="陰" style="--c:var(--in)"><div class="cloth">陰</div><span class="en">SHADOW</span></div>
+      <div class="flag rai" data-a="雷" style="--c:var(--rai)"><div class="cloth">雷</div><span class="en">THUNDER</span></div>
+    </div>
+
+<style>
+.res{margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,.25)}
+.res[hidden]{display:none}
+.res .head{display:flex;align-items:flex-end;gap:clamp(16px,3vw,32px);flex-wrap:wrap;margin-bottom:26px}
+.key{margin:0;font-weight:900;font-size:clamp(64px,11vw,120px);line-height:1;letter-spacing:-.02em}
+.rname{margin:6px 0 0;font-weight:900;font-size:clamp(28px,4.6vw,48px);line-height:1.2}
+.verse{margin:0 0 28px;position:relative;padding-left:22px;font-weight:700;font-size:clamp(16px,1.9vw,19px);line-height:1.95}
+.verse p{margin:0}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px;align-items:start}
+.rbody.has{grid-template-columns:minmax(0,1fr) minmax(0,280px)}
+.rcard{margin:0;filter:drop-shadow(0 22px 36px rgba(0,0,0,.55))}
+.rcard[hidden]{display:none}
+.rcard img{display:block;width:100%;height:auto;clip-path:inset(4px round 5% / 3.6%)}
+.rcard figcaption{margin-top:18px;font-size:13px;font-weight:700;color:var(--sub);text-align:center}
+@media(max-width:700px){.rbody.has{grid-template-columns:minmax(0,1fr)}.rcard{order:-1;max-width:230px;margin:0 auto}}
+.verse::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bar,#fff)}
+.verse:empty{display:none}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 26px}
+.meta div{padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
+.meta dt{color:#d4d4d8;font-size:14px;font-weight:900;margin:0 0 4px}
+.meta dd{margin:0;font-weight:900;font-size:17px}
+.sc{display:grid;gap:10px;max-width:620px}
+.row{display:grid;grid-template-columns:1.6em minmax(0,1fr) 3.4em;align-items:center;gap:12px}
+.row b{font-weight:900;font-size:22px;color:var(--c)}
+.trk{position:relative;height:12px;background:rgba(255,255,255,.1)}
+.trk i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
+.trk s{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff}
+.row span{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--sub);margin:12px 0 22px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{height:48px;padding:0 22px;border:2px solid #fff;background:transparent;font-weight:900;cursor:pointer}
+.btn.solid{background:#fff;color:#111113}
+.btn:hover{background:rgba(255,255,255,.12)}.btn.solid:hover{background:#e6e6e6}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{font-size:14px;color:var(--sub);align-self:center}
+.share{margin:28px 0 18px}
+.share img{display:block;width:100%;max-width:720px;height:auto;border:1px solid rgba(255,255,255,.2)}
+.share p{margin:8px 0 0;font-size:13px;color:var(--sub)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:#111113}
+.btn[hidden]{display:none}
+</style>
+    <section class="res" id="res" hidden aria-live="polite">
+      <div class="head">
+        <h2 class="key" id="rkey"></h2>
+        <div>
+          <div class="en" id="ren" style="color:var(--main,#fff)"></div>
+          <h3 class="rname" id="rname"></h3>
+        </div>
+      </div>
+      <div class="rbody" id="rbody">
+        <div class="rtext">
+      <div class="verse" id="rverse"></div>
+      <dl class="meta">
+        <div><dt>アーキタイプ</dt><dd id="rarch"></dd></div>
+        <div><dt>代表的なデッキ</dt><dd id="rdeck"></dd></div>
+      </dl>
+        </div>
+        <figure class="rcard" id="rcard" hidden><img id="rcardimg" alt=""></figure>
+      </div>
+      <div class="sc" id="sc"></div>
+      <p class="note">白線は採用ライン。風・林・火・山は70%以上、陰・雷は90%以上で採用し、陰か雷が採用された場合はそちらを優先する。風林火山のどれも70%に届かないときは、最も高いものを採用する。</p>
+      <div class="share">
+        <img id="card" alt="診断結果の画像">
+        <p id="hint">画像を長押し（PCは右クリック）で保存できます。</p>
+      </div>
+      <div class="acts">
+        <a class="btn solid" id="post" href="#" target="_blank" rel="noopener">Xに投稿</a>
+        <button class="btn" id="save" hidden>画像を保存</button>
+        <button class="btn" id="copy">結果をコピー</button>
+        <button class="btn" id="again">もう一度</button>
+        <span class="msg" id="msg"></span>
+      </div>
+    </section>
+  </div>
+</header>
+
+<style>
+.qhead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:12px}
+.qhead h2{margin:0;font-weight:900;font-size:clamp(32px,5vw,48px);line-height:1}
+.qhead p{margin:0;color:var(--sub);font-size:14px;font-weight:700}
+.qs{list-style:none;margin:8px 0 0;padding:0;counter-reset:q}
+.q{border-bottom:1px solid rgba(255,255,255,.12);padding:20px 0;counter-increment:q;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:12px 24px;align-items:center}
+.q p{margin:0;font-weight:900;font-size:17px;line-height:1.55;display:flex;gap:12px}
+.q p::before{content:counter(q,decimal-leading-zero);color:var(--sub);font-weight:900;flex:none}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale button{height:46px;border:2px solid rgba(255,255,255,.18);background:transparent;font-weight:900;font-size:17px;cursor:pointer;transition:background .15s,border-color .15s}
+.scale button:hover{border-color:#fff}
+.scale button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scale button[aria-checked=true]{background:#fff;border-color:#fff;color:#111113}
+.ends{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--sub);font-weight:700;margin-top:-6px}
+@media(max-width:720px){.q{grid-template-columns:minmax(0,1fr)}.ends{grid-column:1}}
+.bar{position:sticky;bottom:0;z-index:2;background:rgba(17,17,19,.88);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prog{flex:1 1 160px;height:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.cnt{font-size:14px;color:var(--sub);font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.go{height:50px;padding:0 30px;border:0;background:#fff;color:#111113;font-weight:900;cursor:pointer}
+.go:disabled{background:rgba(255,255,255,.12);color:var(--sub);cursor:not-allowed}
+.go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{font-size:13px;color:var(--sub)}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div class="qhead"><h2>問い</h2><p>1＝まったく当てはまらない　5＝とても当てはまる</p></div>
+    <ol class="qs" id="qs"></ol>
+  </div>
+</main>
+<div class="bar"><div class="wrap">
+  <div class="prog"><i id="pi"></i></div>
+  <span class="cnt" id="cnt">0 / 18</span>
+  <button class="go" id="go" disabled>診断する</button>
+</div></div>
+
+
+
+<script>
+{
+// [問い, 加点する属性, 逆質問か]
+const Q=[
+['スピーディな展開が好き',['風']],
+['リスクを冒してリターンを得るのは気持ちが良い',['風']],
+['わかりやすい強さより、「あえて〜する」という強さに惹かれる',['林']],
+['カードゲームとは対話と対応である',['林']],
+['他のものを多少犠牲にしても、相手の受けに左右されず安全に勝つことを重要視する',['火']],
+['ループデッキやエクストラWINを好む',['火']],
+['攻撃力より汎用的な防御力を優先する',['山']],
+['自分の動きを優先するためなら、防御を犠牲にしても良い',['山'],true],
+['「メタビート」を好む',['風','林']],
+['安全な詰め筋を持つ速攻を好む',['風','火']],
+['地上戦で勝ちたい',['風','山']],
+['妨害をして、自分の強いムーブを通したい',['火','林']],
+['試合を完全にコントロールして勝ちたい',['山','林']],
+['高い防御力で相手の攻撃をしのぎ、自分の強いムーブを通したい',['火','山']],
+['環境トップはあまり使わない',['陰']],
+['誰も知らないデッキを進んで開発する',['陰']],
+['壊れカードを進んで使う',['雷']],
+['対話より暴力',['雷']]
+];
+const ORDER=[0,8,4,14,2,10,6,16,1,11,5,12,3,17,7,13,9,15];
+const ATTR=[['風','--fu',.7],['林','--rin',.7],['火','--ka',.7],['山','--zan',.7],['陰','--in',.9],['雷','--rai',.9]];
+// key(風林火山陰雷の順) : [表示名, 称号, 詩, アーキタイプ, 代表的なデッキ]
+const R={
+'風':["風", "疾風の将", ["其の疾きこと風の如く。", "策略、計略。全て疾さの前に立たず。", "暴風を前に、全ては宙を舞う木の葉に等しく。", "山さえ穿つ風圧。人はそれを、「風」と呼んだ。"], "速攻、展開力のあるビートダウン", "赤単速攻、アポロ、赤白サムライ、レッドゾーン"],
+'林':["林", "静林の将", ["其の徐かなること林の如く。", "戦とは力のみにあらず。林は風にしなやかに揺れる。", "智将、己の弱さも知るならば。明鏡止水にてその時を待つ。", "あらゆる包容。人はそれを、「林」と呼んだ。"], "ハンデス、コントロール、メタ、ロックデッキ", "デスパペット、ドロマーハンデス、アナカラージャオウガ、ボルコン"],
+'火':["火", "烈火の将", ["其の侵掠すること火の如く。", "君、揺らぐことなき勝利を望むならば。", "黒煙に揺れる爆炎にて、相対する全てを穿ち破れ。", "全てを焼き切る撃熱。人はそれを、「火」と呼んだ。"], "ループ、EXTRAWIN", "ゴルギーオージャー、青魔導具、緑単サソリス"],
+'山':["山", "不動の将", ["其の動かざること山の如し。", "不動にて不撓。堅牢にて強健。", "勝者は頂にあり。高みの果てでそよ風を嗤う。", "全てを阻む障壁。人はそれを、「山」と呼んだ。"], "受け", "逆アポロ、天門、シノビドルゲーザ"],
+'風林':["風林", "テクニカルダンサー", ["疾き風。徐かなる林。", "その舞は蝶の如く。その攻撃は蜂の如し。", "見切る太刀筋。踊る嵐脚。その目は確かに勝利を捉える。", "対応する剣。人はそれを、「風林」と呼んだ。"], "メタビート", "リースレッドゾーン、鬼羅.Star、ドロマーオールイエス"],
+'風火':["風火", "ボマー", ["疾き風。侵掠する火。", "攻撃。攻撃。攻撃。その攻撃を前に一切の遺言は残らず。", "力とは、疾さと強さのみであると知れ。", "迫撃の炎。人はそれを、「風火」と呼んだ。"], "突破力のあるビートダウン", "赤零ジョーカーズ、ラッカヒカリスマ、赤青マジック"],
+'風山':["風山", "パラディン", ["疾き風。動かざる山。", "逆説にて逆転。その手に握るは矛と盾。", "攻防極めれば装甲。この論理破る者なし。", "迫り来る重装歩兵。人はそれを、「風山」と呼んだ。"], "トリガービート、ブロッカービート", "邪王門、サザンルネッサンス、カウンターヒャックメー"],
+'林火':["火林", "ウィザード", ["侵掠する火。徐かなる林。", "幻術、幻惑。そして詠唱は進む。", "さあ、全てはこの時のため。この一撃をその身に刻め。", "反撃の大魔法。人はそれを、「火林」と呼んだ。"], "メタ+安全に勝つ", "アナカラージャオウガ、青黒COMPLEX、クローシスモウジャギンガ"],
+'林山':["山林", "キャッスル", ["徐かなる林。動かざる山。", "堂々にて王道。真なる君主は天守にて待つ。", "不動なる者、その高みにて地上の全てを支配せよ。", "揺るがざる城。人はそれを、「山林」と呼んだ。"], "受けコントロール", "生徒会、白緑ウィリデ、ドロマーロージア、黒魔導具"],
+'火山':["火山", "パンツァー", ["侵掠する火。動かざる山。", "その巨躯は動かず。ゆえに何者にも靡かず。", "さあ、反撃の時。重い銃口がこちらを向く。", "構える戦車。人はそれを、「火山」と呼んだ。"], "受け+ループ/コンボ", "天門ループ、ギリガザミ、フィオナアカシック"],
+'風林火':["風林火", "サムライ", ["疾き風。徐かなる林。侵掠する火。", "刀に宿るは幾年の研鑽。以て敵を砕く。", "恐れることなかれ。鎧とは、豪胆の枷。", "技を知る勇猛。人はそれを、「風林火」と呼んだ。"], "突破力のあるメタビート", "リースレッドゾーン、赤青剣"],
+'風林山':["風林山", "武闘家", ["疾き風。徐かなる林。動かざる山。", "戦とは対話。拳を交え、相手を知る。", "対応の眼は相手を捉え、熟練の腕がその動きを狩る。", "全てを受け流す体術。人はそれを、「風林山」と呼んだ。"], "受けの強いメタビート", "赤白レッドゾーン、ラッカ剣"],
+'風火山':["風火山", "花海咲季", ["疾き風。侵掠する火。動かざる山。", "原始にて最強。直線こそ王道。", "停滞は知らず。瞳孔捉えるは強さのみ。", "技巧蹴散らす根源の力。人はそれを、「風火山」と呼んだ。"], "地上戦最強", "デアリデモニオ、赤黒剣"],
+'林火山':["林火山", "ジャイアント", ["徐かなる林。侵掠する火。動かざる山。", "巨大。強大。その一足に全ては崩れる。", "彼の眠りが醒める時。人類は真なる破壊を思い出すだろう。", "立ち上がる巨人。人はそれを、「林火山」と呼んだ。"], "ビッグマナ、コントロール", "刃鬼、4cディスペクター"],
+'風林火山':["風林火山", "武将", ["疾き風。徐かなる林。侵掠する火。動かざる山。", "森羅万象。有象無象。その身に宿すは強さの形。", "全なるは善。完全を以て武神は降りる。", "あらゆる力。人はそれを、「風林火山」と呼んだ。"], "風林火山", "5c剣"],
+'陰':["陰", "忍", ["知り難きこと陰の如く。", "策略。計略。未知の前にて全て無力。", "彼は知られざる陰。闇夜を翔ける不可避の刃。", "暗殺する忍。人はそれを、「陰」と呼んだ。"], "あなたのデッキ", "あなたのデッキ"],
+'雷':["雷霆", "破壊王", ["動くこと雷霆の如く。", "戦とは対話にあらず。破壊こそ王道。圧殺こそ我らの覇道。", "君、あらゆる誉を捨て去るならば。以てその戦場に霹靂を落とせ。", "遍く壊す暴君。人はそれを、「雷霆」と呼んだ。"], "暴力", "ダーツデリート、ボルバルザーク、希望のジョー星、エンペラー・キリコ"],
+'陰雷':["陰雷", "侵略者", ["知り難き陰。動く雷霆。", "彼の前に、あらゆる策略は意味を失う。偽りの公平はここに崩れる。", "誰もその破壊を予知せず。その破壊に何も残らず。", "青天の霹靂。人はそれを、「陰雷」と呼んだ。"], "あなたのデッキ", "あなたのデッキ"]
+};
+const CARD={'風':{src:'cards/fu.jpg',name:'我我我ガイアール・ブランド'},'林':{src:'cards/rin.jpg',name:'冥土人形クリン・ラビィ'},'火':{src:'cards/ka.jpg',name:'轟輪合体 ゴルギーオージャー'},'山':{src:'cards/zan.jpg',name:'ヘブンズ・ゲート'},'風林':{src:'cards/fu-rin.jpg',name:'異端流し オニカマス'},'風火':{src:'cards/fu-ka.jpg',name:'芸魔王将 カクメイジン'},'風山':{src:'cards/fu-zan.jpg',name:'百鬼の邪王門'},'林火':{src:'cards/rin-ka.jpg',name:'CRYMAX ジャオウガ'},'林山':{src:'cards/rin-zan.jpg',name:'流星アーシュ＜私が主役!?＞'},'火山':{src:'cards/ka-zan.jpg',name:'奇跡の精霊ミルザム'},'風林火':{src:'cards/fu-rin-ka.jpg',name:'轟く邪道 レッドゾーン'},'風林山':{src:'cards/fu-rin-zan.jpg',name:'Dの牢閣 メメント守神宮'},'風火山':{src:'cards/fu-ka-zan.jpg',name:'CRY-S-MAX ジャオウガ'},'林火山':{src:'cards/rin-ka-zan.jpg',name:'「必勝」の頂 カイザー「刃鬼」'},'風林火山':{src:'cards/fu-rin-ka-zan.jpg',name:'蒼き団長 ドギラゴン剣'},'陰':{src:'cards/in.jpg',name:'正体不明'},'雷':{src:'cards/rai.jpg',name:'オールデリート'},'陰雷':{src:'cards/in-rai.jpg',name:'天雷王機ジョバンニX世'}};
+const ans=new Array(Q.length).fill(0);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qs=$('qs'),go=$('go');
+qs.innerHTML=ORDER.map(i=>`<li class="q"><p>${esc(Q[i][0])}</p><div class="scale" role="radiogroup" aria-label="${esc(Q[i][0])}">${[1,2,3,4,5].map(v=>`<button type="button" role="radio" aria-checked="false" id="q${i}v${v}" data-i="${i}" data-v="${v}">${v}</button>`).join('')}</div><div class="ends"><span>当てはまらない</span><span>当てはまる</span></div></li>`).join('');
+const paint=()=>{
+  document.querySelectorAll('.scale button').forEach(b=>b.setAttribute('aria-checked',ans[b.dataset.i]==b.dataset.v?'true':'false'));
+  const n=ans.filter(Boolean).length;
+  $('cnt').textContent=n+' / '+Q.length;
+  $('pi').style.width=(n/Q.length*100)+'%';
+  go.disabled=n<Q.length;
+  go.textContent=n<Q.length?'あと'+(Q.length-n)+'問':'診断する';
+};
+const SK='frks-ans-v2';
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(ans))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(Array.isArray(s)&&s.length===Q.length)s.forEach((v,i)=>ans[i]=+v||0)}catch(e){}
+qs.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-v]');if(!b)return;
+  ans[b.dataset.i]=+b.dataset.v;save();paint();
+});
+const judge=()=>{
+  const sc={};
+  ATTR.forEach(([a])=>{let s=0,n=0;Q.forEach(([,t,rev],i)=>{if(t.includes(a)){s+=rev?6-ans[i]:ans[i];n++}});sc[a]=s/(5*n)});
+  const pass=([a,,th])=>sc[a]>=th-1e-9;
+  const core=ATTR.slice(0,4);
+  const sp=ATTR.slice(4).filter(pass).map(x=>x[0]).join('');
+  if(sp)return {sc,key:sp,strong:false};
+  let key=core.filter(pass).map(x=>x[0]).join(''),strong=!!key;
+  if(!key){const m=Math.max(...core.map(([a])=>sc[a]));key=core.filter(([a])=>sc[a]>=m-1e-9).map(x=>x[0]).join('')}
+  return {sc,key,strong};
+};
+let shareText='',cardURL='',tweetText='',cardFile=null;
+const TOP=(()=>{try{return window.self===window.top}catch(e){return false}})();
+const BASE=TOP?location.origin+location.pathname.replace(/[^/]*$/,''):'';
+const SITE=TOP?BASE:'https://claude.ai/artifact/WcMPoJv5aGtnoarfjFFscy';
+const ROMA={'風':'fu','林':'rin','火':'ka','山':'zan','陰':'in','雷':'rai'};
+const slugOf=(key,strong)=>[...key].map(c=>ROMA[c]).join('-')+(strong?'-s':'');
+const HEX={'風':'#3fa9f5','林':'#4cc27a','火':'#ff5a3c','山':'#e0a040','陰':'#a98bff','雷':'#ffe14a'};
+const FL=['風','林','火','山','陰','雷'];
+const F='"Noto Sans JP","Hiragino Sans",sans-serif';
+const wrap=(x,t,w)=>{const out=[];let cur='';for(const ch of t.split(/(?<=、)/).flatMap(k=>x.measureText(k).width>w?[...k]:[k])){if(x.measureText(cur+ch).width>w&&cur){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
+const loadImg=src=>new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src});
+const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
+  let img=null;if(cd){try{img=await loadImg(cd.src)}catch(e){}}
+  const vl=verse.filter(Boolean);
+  const txt='風林火山陰雷属性診断アーキタイプ代表的なデッキ/'+label+name+vl.join('')+arch+deck+order.map(a=>EN[a]).join('');
+  try{await Promise.all([document.fonts.load('900 40px "Noto Sans JP"',txt),document.fonts.load('700 20px "Noto Sans JP"',txt)])}catch(e){}
+  const W=1200,H=675,c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#000');g.addColorStop(1,'#3a3a3e');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  const main=HEX[key[0]];
+  // key
+  const chars=[...label],fs=Math.min(img?170:190,Math.floor((img?560:600)/chars.length));
+  x.font=`900 ${fs}px ${F}`;let cx=56;const by=40+fs*.9;
+  chars.forEach(ch=>{x.fillStyle=HEX[CH[ch]||ch];x.fillText(ch,cx,by);cx+=x.measureText(ch).width});
+  x.font=`900 20px ${F}`;try{x.letterSpacing='5px'}catch(e){}
+  let ex=62;const ey=by+50;
+  order.forEach((a,i)=>{if(i){x.fillStyle='#8a8a90';x.fillText(' / ',ex,ey);ex+=x.measureText(' / ').width}x.fillStyle=HEX[a];x.fillText(EN[a],ex,ey);ex+=x.measureText(EN[a]).width});
+  try{x.letterSpacing='0px'}catch(e){}
+  x.fillStyle='#fff';x.font=`900 ${Math.min(60,Math.floor(640/[...name].length))}px ${F}`;x.fillText(name,60,ey+66);
+  if(!img){
+  // flags
+  const L=740,R=1140,gy=330,ph=290,fw=56,gap=(R-L-fw*6)/5;
+  x.save();x.beginPath();x.rect(0,0,W,gy);x.clip();
+  FL.forEach((a,i)=>{
+    const on=key.includes(a),fx=L+i*(fw+gap),dy=on?0:ph*.5,top=gy-ph+dy;
+    x.globalAlpha=on?1:.2;
+    x.fillStyle='#fff';x.fillRect(fx,top,4,ph);x.beginPath();x.arc(fx+2,top,6,0,7);x.fill();
+    const ch=ph*.62,cx0=fx+4,ct=top+8;
+    x.fillStyle=on?HEX[a]:'#fff';
+    x.beginPath();x.moveTo(cx0,ct);x.lineTo(cx0+fw,ct);x.lineTo(cx0+fw,ct+ch);x.lineTo(cx0+fw/2,ct+ch*.88);x.lineTo(cx0,ct+ch);x.closePath();x.fill();
+    x.fillStyle=on?(a==='雷'?'#111113':'#fff'):'#111113';x.font=`900 36px ${F}`;x.textAlign='center';x.fillText(a,cx0+fw/2,ct+ch*.45+12);x.textAlign='start';
+  });
+  x.restore();x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(L-8,gy,R-L+16,4);
+  }else{
+    const ch=570,cw=ch*img.width/img.height;
+    x.save();x.translate(955,H/2+4);
+    x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=40;x.shadowOffsetY=18;
+    x.beginPath();x.roundRect(-cw/2,-ch/2,cw,ch,cw*.05);x.fillStyle='#000';x.fill();x.shadowColor='transparent';
+    x.clip();const k=4;x.drawImage(img,k,k,img.width-2*k,img.height-2*k,-cw/2,-ch/2,cw,ch);x.restore();
+  }
+  // verse
+  let y=img?ey+120:330+58;
+  if(vl.length){
+    x.font=`700 ${img?23:25}px ${F}`;const lines=[];vl.forEach(l=>lines.push(...wrap(x,l,img?620:1060)));
+    const sh=lines.slice(0,img?5:4);
+    {const bh=(sh.length-1)*40+34,seg=bh/order.length;order.forEach((a,i)=>{x.fillStyle=HEX[a];x.fillRect(60,y-26+seg*i,5,Math.ceil(seg))})}
+    x.fillStyle='#fff';sh.forEach(l=>{x.fillText(l,84,y);y+=40});
+  }
+  // archetype / decks
+  const fy=H-78;
+  x.fillStyle='rgba(255,255,255,.25)';x.fillRect(60,fy-36,img?640:W-120,1);
+  const cell=(lab,val,cx,w)=>{
+    x.fillStyle='#d4d4d8';x.font=`900 18px ${F}`;x.fillText(lab,cx,fy-6);
+    x.fillStyle='#fff';let f=26;x.font=`900 ${f}px ${F}`;
+    while(x.measureText(val).width>w&&f>21){f--;x.font=`900 ${f}px ${F}`}
+    while(wrap(x,val,w).length>2&&f>18){f--;x.font=`900 ${f}px ${F}`}
+    const ls=wrap(x,val,w).slice(0,2);const y0=ls.length>1?fy+22:fy+28;ls.forEach((l,i)=>x.fillText(l,cx,y0+i*(f+6)));
+  };
+  if(img){cell('アーキタイプ',arch,60,250);cell('代表的なデッキ',deck,340,360)}else{cell('アーキタイプ',arch,60,400);cell('代表的なデッキ',deck,500,600)}
+  return c;
+};
+const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
+const show=()=>{
+  const {sc,key,strong}=judge();
+  const [baseLabel,name,verse,arch,deck]=R[key];
+  const label=strong?[...baseLabel].map(c=>({'風':'嵐','林':'森','火':'炎','山':'峰'})[c]||c).join(''):baseLabel;
+  const CH={'嵐':'風','森':'林','炎':'火','峰':'山','霆':'雷'};
+  const CV={'風':'--fu','林':'--rin','火':'--ka','山':'--zan','陰':'--in','雷':'--rai'};
+  const EN={'風':'WIND','林':'HAYASHI','火':'FIRE','山':'MOUNTAIN','陰':'SHADOW','雷':'THUNDER'};
+  $('rkey').innerHTML=[...label].map(c=>`<span style="color:var(${CV[CH[c]||c]})">${esc(c)}</span>`).join('');
+  $('res').style.setProperty('--main',`var(${CV[key[0]]})`);
+  const order=[...new Set([...label].map(c=>CH[c]||c))];
+  $('res').style.setProperty('--bar',`linear-gradient(to bottom,${order.map((c,i)=>`var(${CV[c]}) ${i*100/order.length}% ${(i+1)*100/order.length}%`).join(',')})`);
+  $('ren').innerHTML=order.map(c=>`<span style="color:var(${CV[c]})">${EN[c]}</span>`).join('<span style="color:var(--sub)"> / </span>');
+  $('rname').textContent=name;
+  $('rverse').innerHTML=verse.filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join('');
+  const cd=CARD[key];
+  $('rbody').classList.toggle('has',!!cd);$('rcard').hidden=!cd;
+  if(cd){$('rcardimg').src=cd.src;$('rcardimg').alt=cd.name}
+  $('rarch').textContent=arch;
+  $('rdeck').textContent=deck;
+  $('sc').innerHTML=ATTR.map(([a,c,th])=>{const p=Math.round(sc[a]*100);return `<div class="row"><b>${a}</b><div class="trk" style="--c:var(${c})"><i style="width:${p}%"></i><s style="left:${th*100}%"></s></div><span>${p}%</span></div>`}).join('');
+  document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
+  shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
+  const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n#デュエマ風林火山属性診断`;
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(key,strong)+'.html':SITE);
+  $('save').hidden=!TOP;
+  $('hint').textContent=TOP?'「Xに投稿」すると、この画像が投稿にカードとして表示されます。':'画像を長押し（PCは右クリック）で保存して、投稿画面で添付してください。';
+  drawCard(key,label,name,order,EN,CH,verse,arch,deck,cd).then(c=>{cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardFile=null;c.toBlob(b=>{if(b)cardFile=new File([b],'furinkazan.png',{type:'image/png'})},'image/png')}).catch(()=>{$('card').alt='画像を作れませんでした'});
+  $('msg').textContent='';
+  $('res').hidden=false;
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
+go.addEventListener('click',show);
+$('again').addEventListener('click',()=>{
+  ans.fill(0);save();paint();
+  $('res').hidden=true;
+  document.querySelectorAll('.flag').forEach(f=>f.classList.remove('off','on'));
+  qs.scrollIntoView({behavior:'auto'});
+});
+$('save').addEventListener('click',()=>{if(!cardURL)return;const a=document.createElement('a');a.href=cardURL;a.download='furinkazan.png';document.body.appendChild(a);a.click();a.remove()});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(shareText);$('msg').textContent='コピーしました'}
+  catch(e){$('msg').textContent=shareText}
+});
+paint();
+}
+</script>
+</body>
+</html>
