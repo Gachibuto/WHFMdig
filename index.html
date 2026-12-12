@@ -131,7 +131,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:#111113}
         <figure class="rcard" id="rcard" hidden><img id="rcardimg" alt=""></figure>
       </div>
       <div class="sc" id="sc"></div>
-      <p class="note">白線は採用ライン。風・林・火・山は70%以上、陰・雷は90%以上で採用し、陰か雷が採用された場合はそちらを優先する。風林火山のどれも70%に届かないときは、最も高いものを採用する。</p>
+      <p class="note">白線は採用ライン。風・林・火・山は70%以上、陰・雷は90%以上で採用し、陰か雷が採用された場合はそちらを優先する。風林火山のどれも70%に届かないときは、最も高いものを採用する。風・林・火・山のうち90%以上のものは、強化属性（嵐・森・炎・峰）で表示する。</p>
       <div class="share">
         <img id="card" alt="診断結果の画像">
         <p id="hint">画像を長押し（PCは右クリック）で保存できます。</p>
@@ -274,7 +274,8 @@ const TOP=(()=>{try{return window.self===window.top}catch(e){return false}})();
 const BASE=TOP?location.origin+location.pathname.replace(/[^/]*$/,''):'';
 const SITE=TOP?BASE:'https://claude.ai/artifact/WcMPoJv5aGtnoarfjFFscy';
 const ROMA={'風':'fu','林':'rin','火':'ka','山':'zan','陰':'in','雷':'rai'};
-const slugOf=(key,strong)=>[...key].map(c=>ROMA[c]).join('-')+(strong?'-s':'');
+const SROMA={'風':'fu','林':'rin','火':'ka','山':'zan','嵐':'arashi','森':'mori','炎':'homura','峰':'mine','陰':'in','雷':'rai'};
+const slugOf=label=>[...label].filter(c=>SROMA[c]).map(c=>SROMA[c]).join('-');
 const HEX={'風':'#3fa9f5','林':'#4cc27a','火':'#ff5a3c','山':'#e0a040','陰':'#a98bff','雷':'#ffe14a'};
 const FL=['風','林','火','山','陰','雷'];
 const F='"Noto Sans JP","Hiragino Sans",sans-serif';
@@ -345,7 +346,8 @@ const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
 const show=()=>{
   const {sc,key,strong}=judge();
   const [baseLabel,name,verse,arch,deck]=R[key];
-  const label=strong?[...baseLabel].map(c=>({'風':'嵐','林':'森','火':'炎','山':'峰'})[c]||c).join(''):baseLabel;
+  const STR={'風':'嵐','林':'森','火':'炎','山':'峰'};
+  const label=[...baseLabel].map(c=>STR[c]&&sc[c]>=.9-1e-9?STR[c]:c).join('');
   const CH={'嵐':'風','森':'林','炎':'火','峰':'山','霆':'雷'};
   const CV={'風':'--fu','林':'--rin','火':'--ka','山':'--zan','陰':'--in','雷':'--rai'};
   const EN={'風':'WIND','林':'HAYASHI','火':'FIRE','山':'MOUNTAIN','陰':'SHADOW','雷':'THUNDER'};
@@ -365,7 +367,7 @@ const show=()=>{
   document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
   shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
   const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n#デュエマ風林火山属性診断`;
-  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(key,strong)+'.html?v=3':SITE);
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(label)+'.html':SITE);
   $('save').hidden=!TOP;
   $('hint').textContent=TOP?'「Xに投稿」すると、この画像が投稿にカードとして表示されます。':'画像を長押し（PCは右クリック）で保存して、投稿画面で添付してください。';
   drawCard(key,label,name,order,EN,CH,verse,arch,deck,cd).then(c=>{cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardFile=null;c.toBlob(b=>{if(b)cardFile=new File([b],'furinkazan.png',{type:'image/png'})},'image/png')}).catch(()=>{$('card').alt='画像を作れませんでした'});
