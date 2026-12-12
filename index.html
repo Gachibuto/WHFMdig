@@ -99,6 +99,10 @@ button{font:inherit;color:inherit}
 .btn:hover{background:rgba(255,255,255,.12)}.btn.solid:hover{background:#e6e6e6}
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .msg{font-size:14px;color:var(--sub);align-self:center}
+.notelink{display:flex;flex-direction:column;gap:2px;margin-top:28px;padding:18px 0;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none}
+.notelink .nl{font-size:13px;color:var(--sub);font-weight:700}
+.notelink .nt{font-size:clamp(17px,2.2vw,20px);font-weight:900}
+.notelink:hover .nt{text-decoration:underline}
 .share{margin:28px 0 18px}
 .share img{display:block;width:100%;max-width:720px;height:auto;border:1px solid rgba(255,255,255,.2)}
 .share p{margin:8px 0 0;font-size:13px;color:var(--sub)}
@@ -136,6 +140,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:#111113}
         <button class="btn" id="again">もう一度</button>
         <span class="msg" id="msg"></span>
       </div>
+      <a class="notelink" href="https://note.com/take_u_higher/n/nd22745ef26e0" target="_blank" rel="noopener">
+        <span class="nl">解説記事</span>
+        <span class="nt">風林火山理論 デュエル・マスターズ篇を読む（note）</span>
+      </a>
     </section>
   </div>
 </header>
@@ -353,7 +361,7 @@ const show=()=>{
   document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
   shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
   const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n#デュエマ風林火山属性診断`;
-  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(key,strong)+'.html':SITE);
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(key,strong)+'.html?v=2':SITE);
   $('save').hidden=!TOP;
   $('hint').textContent=TOP?'「Xに投稿」すると、この画像が投稿にカードとして表示されます。':'画像を長押し（PCは右クリック）で保存して、投稿画面で添付してください。';
   drawCard(key,label,name,order,EN,CH,verse,arch,deck,cd).then(c=>{cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardFile=null;c.toBlob(b=>{if(b)cardFile=new File([b],'furinkazan.png',{type:'image/png'})},'image/png')}).catch(()=>{$('card').alt='画像を作れませんでした'});
