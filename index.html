@@ -349,7 +349,7 @@ const show=()=>{
   const {sc,key,strong}=judge();
   const [baseLabel,name,verse,arch,deck]=R[key];
   const STR={'風':'嵐','林':'森','火':'炎','山':'峰'};
-  const label=[...baseLabel].map(c=>STR[c]&&sc[c]>=.9-1e-9?STR[c]:c).join('');
+  const label=[...baseLabel].map(c=>STR[c]&&sc[c]>=10/12-1e-9?STR[c]:c).join('');
   const CH={'嵐':'風','森':'林','炎':'火','峰':'山','霆':'雷'};
   const CV={'風':'--fu','林':'--rin','火':'--ka','山':'--zan','陰':'--in','雷':'--rai'};
   const EN={'風':'WIND','林':'HAYASHI','火':'FIRE','山':'MOUNTAIN','陰':'SHADOW','雷':'THUNDER'};
