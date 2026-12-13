@@ -328,7 +328,7 @@ const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
     let my=ey+60+46;
     const meta=(lab,val)=>{x.font=`900 17px ${F}`;x.fillStyle='#a6a6ad';x.fillText(lab,62,my);const lw=x.measureText(lab).width+14;x.font=`900 21px ${F}`;x.fillStyle='#fff';const ls=wrap(x,val,630-lw).slice(0,2);ls.forEach((l,i)=>x.fillText(l,62+lw,my+i*29));my+=ls.length*29+6;};
     meta('アーキタイプ',arch);meta('代表デッキ',deck);
-    let y=my+40;
+    let y=my+22;
     if(vl.length){
       x.font=`700 21px ${F}`;const lines=[];vl.forEach(l=>lines.push(...wrapc(x,l,650)));
       const sh=lines.slice(0,5),lh=34;
@@ -383,7 +383,7 @@ const show=()=>{
   document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
   shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
   const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n#デュエマ #風林火山属性診断`;
-  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(label)+'.html?v=4':SITE);
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(label)+'.html?v=5':SITE);
   $('save').hidden=!TOP;
   $('hint').textContent=TOP?'「Xに投稿」すると、この画像が投稿にカードとして表示されます。':'画像を長押し（PCは右クリック）で保存して、投稿画面で添付してください。';
   drawCard(key,label,name,order,EN,CH,verse,arch,deck,cd).then(c=>{cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardFile=null;c.toBlob(b=>{if(b)cardFile=new File([b],'furinkazan.png',{type:'image/png'})},'image/png')}).catch(()=>{$('card').alt='画像を作れませんでした'});
