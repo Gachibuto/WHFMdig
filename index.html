@@ -160,7 +160,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:#111113}
 .q{border-bottom:1px solid rgba(255,255,255,.12);padding:20px 0;counter-increment:q;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:12px 24px;align-items:center}
 .q p{margin:0;font-weight:900;font-size:17px;line-height:1.55;display:flex;gap:12px}
 .q p::before{content:counter(q,decimal-leading-zero);color:var(--sub);font-weight:900;flex:none}
-.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .scale button{height:46px;border:2px solid rgba(255,255,255,.18);background:transparent;font-weight:900;font-size:17px;cursor:pointer;transition:background .15s,border-color .15s}
 .scale button:hover{border-color:#fff}
 .scale button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -179,7 +179,7 @@ footer{font-size:13px;color:var(--sub)}
 </style>
 <main class="band">
   <div class="wrap">
-    <div class="qhead"><h2>問い</h2><p>1＝まったく当てはまらない　5＝とても当てはまる</p></div>
+    <div class="qhead"><h2>問い</h2><p>1＝まったく当てはまらない　4＝とても当てはまる</p></div>
     <ol class="qs" id="qs"></ol>
   </div>
 </main>
@@ -242,7 +242,7 @@ const ans=new Array(Q.length).fill(0);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qs=$('qs'),go=$('go');
-qs.innerHTML=ORDER.map(i=>`<li class="q"><p>${esc(Q[i][0])}</p><div class="scale" role="radiogroup" aria-label="${esc(Q[i][0])}">${[1,2,3,4,5].map(v=>`<button type="button" role="radio" aria-checked="false" id="q${i}v${v}" data-i="${i}" data-v="${v}">${v}</button>`).join('')}</div><div class="ends"><span>当てはまらない</span><span>当てはまる</span></div></li>`).join('');
+qs.innerHTML=ORDER.map(i=>`<li class="q"><p>${esc(Q[i][0])}</p><div class="scale" role="radiogroup" aria-label="${esc(Q[i][0])}">${[1,2,3,4].map(v=>`<button type="button" role="radio" aria-checked="false" id="q${i}v${v}" data-i="${i}" data-v="${v}">${v}</button>`).join('')}</div><div class="ends"><span>当てはまらない</span><span>当てはまる</span></div></li>`).join('');
 const paint=()=>{
   document.querySelectorAll('.scale button').forEach(b=>b.setAttribute('aria-checked',ans[b.dataset.i]==b.dataset.v?'true':'false'));
   const n=ans.filter(Boolean).length;
@@ -251,7 +251,7 @@ const paint=()=>{
   go.disabled=n<Q.length;
   go.textContent=n<Q.length?'あと'+(Q.length-n)+'問':'診断する';
 };
-const SK='frks-ans-v2';
+const SK='frks-ans-v3';
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(ans))}catch(e){}};
 try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(Array.isArray(s)&&s.length===Q.length)s.forEach((v,i)=>ans[i]=+v||0)}catch(e){}
 qs.addEventListener('click',e=>{
@@ -260,7 +260,7 @@ qs.addEventListener('click',e=>{
 });
 const judge=()=>{
   const sc={};
-  ATTR.forEach(([a])=>{let s=0,n=0;Q.forEach(([,t,rev],i)=>{if(t.includes(a)){s+=rev?6-ans[i]:ans[i];n++}});sc[a]=s/(5*n)});
+  ATTR.forEach(([a])=>{let s=0,n=0;Q.forEach(([,t,rev],i)=>{if(t.includes(a)){s+=(rev?5-ans[i]:ans[i])-1;n++}});sc[a]=s/(3*n)});
   const pass=([a,,th])=>sc[a]>=th-1e-9;
   const core=ATTR.slice(0,4);
   const sp=ATTR.slice(4).filter(pass).map(x=>x[0]).join('');
