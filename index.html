@@ -281,6 +281,7 @@ const slugOf=label=>[...label].filter(c=>SROMA[c]).map(c=>SROMA[c]).join('-');
 const HEX={'風':'#3fa9f5','林':'#4cc27a','火':'#ff5a3c','山':'#e0a040','陰':'#a98bff','雷':'#ffe14a'};
 const FL=['風','林','火','山','陰','雷'];
 const F='"Noto Sans JP","Hiragino Sans",sans-serif';
+const wrapc=(x,t,w)=>{const out=[];let cur='';for(const ch of t){if(x.measureText(cur+ch).width>w&&cur){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
 const wrap=(x,t,w)=>{const out=[];let cur='';for(const ch of t.split(/(?<=、)/).flatMap(k=>x.measureText(k).width>w?[...k]:[k])){if(x.measureText(cur+ch).width>w&&cur){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
 const loadImg=src=>new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src});
 const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
@@ -294,14 +295,14 @@ const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
   x.fillStyle=g;x.fillRect(0,0,W,H);
   const main=HEX[key[0]];
   // key
-  const chars=[...label],fs=Math.min(img?170:190,Math.floor((img?560:600)/chars.length));
-  x.font=`900 ${fs}px ${F}`;let cx=56;const by=40+fs*.9;
+  const chars=[...label],fs=Math.min(img?150:190,Math.floor((img?560:600)/chars.length));
+  x.font=`900 ${fs}px ${F}`;let cx=56;const by=(img?36:40)+fs*.9;
   chars.forEach(ch=>{x.fillStyle=HEX[CH[ch]||ch];x.fillText(ch,cx,by);cx+=x.measureText(ch).width});
   x.font=`900 20px ${F}`;try{x.letterSpacing='5px'}catch(e){}
-  let ex=62;const ey=by+50;
+  let ex=62;const ey=by+(img?42:50);
   order.forEach((a,i)=>{if(i){x.fillStyle='#8a8a90';x.fillText(' / ',ex,ey);ex+=x.measureText(' / ').width}x.fillStyle=HEX[a];x.fillText(EN[a],ex,ey);ex+=x.measureText(EN[a]).width});
   try{x.letterSpacing='0px'}catch(e){}
-  x.fillStyle='#fff';x.font=`900 ${Math.min(60,Math.floor(640/[...name].length))}px ${F}`;x.fillText(name,60,ey+66);
+  x.fillStyle='#fff';x.font=`900 ${Math.min(img?52:60,Math.floor(640/[...name].length))}px ${F}`;x.fillText(name,60,ey+(img?60:66));
   if(!img){
   // flags
   const L=740,R=1140,gy=330,ph=290,fw=56,gap=(R-L-fw*6)/5;
@@ -323,6 +324,18 @@ const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
     x.beginPath();x.roundRect(-cw/2,-ch/2,cw,ch,cw*.05);x.fillStyle='#000';x.fill();x.shadowColor='transparent';
     x.clip();const k=4;x.drawImage(img,k,k,img.width-2*k,img.height-2*k,-cw/2,-ch/2,cw,ch);x.restore();
   }
+  if(img){
+    let my=ey+60+46;
+    const meta=(lab,val)=>{x.font=`900 17px ${F}`;x.fillStyle='#a6a6ad';x.fillText(lab,62,my);const lw=x.measureText(lab).width+14;x.font=`900 21px ${F}`;x.fillStyle='#fff';const ls=wrap(x,val,630-lw).slice(0,2);ls.forEach((l,i)=>x.fillText(l,62+lw,my+i*29));my+=ls.length*29+6;};
+    meta('アーキタイプ',arch);meta('代表デッキ',deck);
+    let y=my+40;
+    if(vl.length){
+      x.font=`700 21px ${F}`;const lines=[];vl.forEach(l=>lines.push(...wrapc(x,l,650)));
+      const sh=lines.slice(0,5),lh=34;
+      {const bh=(sh.length-1)*lh+30,seg=bh/order.length;order.forEach((a,i)=>{x.fillStyle=HEX[a];x.fillRect(60,y-23+seg*i,5,Math.ceil(seg))})}
+      x.fillStyle='#fff';sh.forEach(l=>{x.fillText(l,82,y);y+=lh});
+    }
+  }else{
   // verse
   let y=img?ey+120:330+58;
   if(vl.length){
@@ -342,6 +355,7 @@ const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
     const ls=wrap(x,val,w).slice(0,2);const y0=ls.length>1?fy+22:fy+28;ls.forEach((l,i)=>x.fillText(l,cx,y0+i*(f+6)));
   };
   if(img){cell('アーキタイプ',arch,60,250);cell('代表的なデッキ',deck,340,360)}else{cell('アーキタイプ',arch,60,400);cell('代表的なデッキ',deck,500,600)}
+  }
   return c;
 };
 const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
@@ -369,7 +383,7 @@ const show=()=>{
   document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
   shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
   const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n#デュエマ #風林火山属性診断`;
-  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(label)+'.html':SITE);
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(label)+'.html?v=4':SITE);
   $('save').hidden=!TOP;
   $('hint').textContent=TOP?'「Xに投稿」すると、この画像が投稿にカードとして表示されます。':'画像を長押し（PCは右クリック）で保存して、投稿画面で添付してください。';
   drawCard(key,label,name,order,EN,CH,verse,arch,deck,cd).then(c=>{cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardFile=null;c.toBlob(b=>{if(b)cardFile=new File([b],'furinkazan.png',{type:'image/png'})},'image/png')}).catch(()=>{$('card').alt='画像を作れませんでした'});
