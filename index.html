@@ -175,6 +175,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:#111113}
 .go:disabled{background:rgba(255,255,255,.12);color:var(--sub);cursor:not-allowed}
 .go:focus-visible{outline:3px solid #fff;outline-offset:2px}
 footer{font-size:13px;color:var(--sub)}
+.qs{padding-bottom:48px}
+.endpad{height:calc(110px + env(safe-area-inset-bottom,0px))}
 </style>
 <main class="band">
   <div class="wrap">
@@ -187,6 +189,7 @@ footer{font-size:13px;color:var(--sub)}
   <span class="cnt" id="cnt">0 / 18</span>
   <button class="go" id="go" disabled>診断する</button>
 </div></div>
+<div class="endpad" aria-hidden="true"></div>
 
 
 
