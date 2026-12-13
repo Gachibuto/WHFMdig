@@ -217,7 +217,7 @@ const Q=[
 ['対話より暴力',['雷']]
 ];
 const ORDER=[0,8,4,14,2,10,6,16,1,11,5,12,3,17,7,13,9,15];
-const ATTR=[['風','--fu',.7],['林','--rin',.7],['火','--ka',.7],['山','--zan',.7],['陰','--in',5/6],['雷','--rai',5/6]];
+const ATTR=[['風','--fu',13/20],['林','--rin',13/20],['火','--ka',13/20],['山','--zan',13/20],['陰','--in',7/8],['雷','--rai',7/8]];
 // key(風林火山陰雷の順) : [表示名, 称号, 詩, アーキタイプ, 代表的なデッキ]
 const R={
 '風':["風", "疾風の将", ["其の疾きこと風の如く。", "策略、計略。全て疾さの前に立たず。", "暴風を前に、全ては宙を舞う木の葉に等しく。", "山さえ穿つ風圧。人はそれを、「風」と呼んだ。"], "速攻、展開力のあるビートダウン", "赤単速攻、アポロ、赤白サムライ、レッドゾーン"],
@@ -262,7 +262,7 @@ qs.addEventListener('click',e=>{
 });
 const judge=()=>{
   const sc={};
-  ATTR.forEach(([a])=>{let s=0,n=0;Q.forEach(([,t,rev],i)=>{if(t.includes(a)){s+=(rev?5-ans[i]:ans[i])-1;n++}});sc[a]=s/(3*n)});
+  ATTR.forEach(([a])=>{let s=0,n=0;Q.forEach(([,t,rev],i)=>{if(t.includes(a)){s+=rev?5-ans[i]:ans[i];n++}});sc[a]=s/(4*n)});
   const pass=([a,,th])=>sc[a]>=th-1e-9;
   const core=ATTR.slice(0,4);
   const sp=ATTR.slice(4).filter(pass).map(x=>x[0]).join('');
@@ -349,7 +349,7 @@ const show=()=>{
   const {sc,key,strong}=judge();
   const [baseLabel,name,verse,arch,deck]=R[key];
   const STR={'風':'嵐','林':'森','火':'炎','山':'峰'};
-  const label=[...baseLabel].map(c=>STR[c]&&sc[c]>=10/12-1e-9?STR[c]:c).join('');
+  const label=[...baseLabel].map(c=>STR[c]&&sc[c]>=16/20-1e-9?STR[c]:c).join('');
   const CH={'嵐':'風','森':'林','炎':'火','峰':'山','霆':'雷'};
   const CV={'風':'--fu','林':'--rin','火':'--ka','山':'--zan','陰':'--in','雷':'--rai'};
   const EN={'風':'WIND','林':'HAYASHI','火':'FIRE','山':'MOUNTAIN','陰':'SHADOW','雷':'THUNDER'};
