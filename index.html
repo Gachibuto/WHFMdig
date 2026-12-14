@@ -106,6 +106,8 @@ button{font:inherit;color:inherit}
 .notethumb{display:block;margin-top:16px;max-width:720px}
 .notethumb img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.2);transition:opacity .2s}
 .notethumb:hover img{opacity:.85}
+.xembed{margin-top:16px;max-width:550px}
+.xembed .twitter-tweet{margin:0!important;padding:0;border:0}
 .share{margin:28px 0 18px}
 .share img{display:block;width:100%;max-width:720px;height:auto;border:1px solid rgba(255,255,255,.2)}
 .share p{margin:8px 0 0;font-size:13px;color:var(--sub)}
@@ -146,7 +148,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:#111113}
         <span class="nl">解説記事</span>
         <span class="nt">風林火山理論 デュエル・マスターズ篇を読む（X）</span>
       </a>
-      <a class="notethumb" href="https://x.com/gachibuto_vmax/status/2132390191512142067" target="_blank" rel="noopener"><img src="note-thumb.jpg" alt="デュエマにデッキは4種類しかない（Xのポスト）" loading="lazy"></a>
+      <div class="xembed" id="xembed">
+        <blockquote class="twitter-tweet" data-theme="dark" data-lang="ja" data-dnt="true">
+          <a class="notethumb" href="https://twitter.com/gachibuto_vmax/status/2132390191512142067" target="_blank" rel="noopener"><img src="note-thumb.jpg" alt="デュエマにデッキは4種類しかない（Xのポスト）" loading="lazy"></a>
+        </blockquote>
+      </div>
     </section>
   </div>
 </header>
@@ -390,6 +396,7 @@ const show=()=>{
   drawCard(key,label,name,order,EN,CH,verse,arch,deck,cd).then(c=>{cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardFile=null;c.toBlob(b=>{if(b)cardFile=new File([b],'furinkazan.png',{type:'image/png'})},'image/png')}).catch(()=>{$('card').alt='画像を作れませんでした'});
   $('msg').textContent='';
   $('res').hidden=false;
+  if(TOP){try{if(window.twttr&&twttr.widgets){twttr.widgets.load($('xembed'))}else if(!document.getElementById('twjs')){const sc=document.createElement('script');sc.id='twjs';sc.async=true;sc.src='https://platform.twitter.com/widgets.js';document.body.appendChild(sc)}}catch(e){}}
   window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 };
 go.addEventListener('click',show);
