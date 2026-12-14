@@ -382,8 +382,9 @@ const show=()=>{
   $('sc').innerHTML=ATTR.map(([a,c,th])=>{const p=Math.round(sc[a]*100);return `<div class="row"><b>${a}</b><div class="trk" style="--c:var(${c})"><i style="width:${p}%"></i><s style="left:${th*100}%"></s></div><span>${p}%</span></div>`}).join('');
   document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
   shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
-  const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n#デュエマ #風林火山属性診断`;
-  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet)+'&url='+encodeURIComponent(TOP?BASE+'r/'+slugOf(label)+'.html?v=13':SITE);
+  const postUrl=TOP?BASE+'r/'+slugOf(label)+'.html?v=13':SITE;
+  const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n${postUrl}\n#デュエマ #風林火山属性診断`;
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet);
   $('save').hidden=!TOP;
   $('hint').textContent=TOP?'「Xに投稿」すると、この画像が投稿にカードとして表示されます。':'画像を長押し（PCは右クリック）で保存して、投稿画面で添付してください。';
   drawCard(key,label,name,order,EN,CH,verse,arch,deck,cd).then(c=>{cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardFile=null;c.toBlob(b=>{if(b)cardFile=new File([b],'furinkazan.png',{type:'image/png'})},'image/png')}).catch(()=>{$('card').alt='画像を作れませんでした'});
