@@ -158,6 +158,22 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:#111113}
 </header>
 
 <style>
+.refband{padding-top:0;padding-bottom:clamp(20px,3vw,32px)}
+.refband .lab{font-size:13px;font-weight:900;color:var(--sub);margin:0 0 10px}
+.refband .thumb{display:block;max-width:720px}
+.refband .thumb img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.2);transition:opacity .2s}
+.refband .thumb:hover img{opacity:.85}
+.refband .tw{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;font-size:15px;font-weight:900;color:#fff;text-underline-offset:3px}
+</style>
+<section class="band refband" aria-label="参考">
+  <div class="wrap">
+    <p class="lab">参考</p>
+    <a class="thumb" href="https://note.com/take_u_higher/n/nd22745ef26e0" target="_blank" rel="noopener"><img src="note-thumb.jpg" alt="デュエマにデッキは4種類しかない（noteの記事）" loading="lazy"></a>
+    <a class="tw" href="https://x.com/gachibuto_vmax/status/2132390191512142067" target="_blank" rel="noopener">作者のポストを見る（X）</a>
+  </div>
+</section>
+
+<style>
 .qhead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:12px}
 .qhead h2{margin:0;font-weight:900;font-size:clamp(32px,5vw,48px);line-height:1}
 .qhead p{margin:0;color:var(--sub);font-size:14px;font-weight:700}
