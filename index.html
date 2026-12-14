@@ -303,7 +303,7 @@ const slugOf=label=>[...label].filter(c=>SROMA[c]).map(c=>SROMA[c]).join('-');
 const HEX={'風':'#3fa9f5','林':'#4cc27a','火':'#ff5a3c','山':'#e0a040','陰':'#a98bff','雷':'#ffe14a'};
 const FL=['風','林','火','山','陰','雷'];
 const F='"Noto Sans JP","Hiragino Sans",sans-serif';
-const wrapc=(x,t,w)=>{const out=[];let cur='';for(const ch of t){if(x.measureText(cur+ch).width>w&&cur){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
+const wrapc=(x,t,w)=>{const out=[];let cur='';for(const ch of t){if(x.measureText(cur+ch).width>w&&cur&&!'。、」』）！？'.includes(ch)){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
 const wrap=(x,t,w)=>{const out=[];let cur='';for(const ch of t.split(/(?<=、)/).flatMap(k=>x.measureText(k).width>w?[...k]:[k])){if(x.measureText(cur+ch).width>w&&cur){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
 const loadImg=src=>new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src});
 const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
@@ -404,7 +404,7 @@ const show=()=>{
   $('sc').innerHTML=ATTR.map(([a,c,th])=>{const p=Math.round(sc[a]*100);return `<div class="row"><b>${a}</b><div class="trk" style="--c:var(${c})"><i style="width:${p}%"></i><s style="left:${th*100}%"></s></div><span>${p}%</span></div>`}).join('');
   document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
   shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
-  const postUrl=TOP?BASE+'r/'+slugOf(label)+'.html?v=15':SITE;
+  const postUrl=TOP?BASE+'r/'+slugOf(label)+'.html?v=16':SITE;
   const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n${postUrl}\n#デュエマ #風林火山属性診断`;
   $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet);
   $('save').hidden=!TOP;
