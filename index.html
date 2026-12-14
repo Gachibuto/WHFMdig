@@ -317,14 +317,14 @@ const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
   x.fillStyle=g;x.fillRect(0,0,W,H);
   const main=HEX[key[0]];
   // key
-  const chars=[...label],fs=Math.min(img?150:190,Math.floor((img?560:600)/chars.length));
+  const chars=[...label],fs=Math.min(img?130:190,Math.floor((img?560:600)/chars.length));
   x.font=`900 ${fs}px ${F}`;let cx=56;const by=(img?36:40)+fs*.9;
   chars.forEach(ch=>{x.fillStyle=HEX[CH[ch]||ch];x.fillText(ch,cx,by);cx+=x.measureText(ch).width});
   x.font=`900 20px ${F}`;try{x.letterSpacing='5px'}catch(e){}
   let ex=62;const ey=by+(img?42:50);
   order.forEach((a,i)=>{if(i){x.fillStyle='#8a8a90';x.fillText(' / ',ex,ey);ex+=x.measureText(' / ').width}x.fillStyle=HEX[a];x.fillText(EN[a],ex,ey);ex+=x.measureText(EN[a]).width});
   try{x.letterSpacing='0px'}catch(e){}
-  x.fillStyle='#fff';x.font=`900 ${Math.min(img?52:60,Math.floor(640/[...name].length))}px ${F}`;x.fillText(name,60,ey+(img?60:66));
+  x.fillStyle='#fff';x.font=`900 ${Math.min(img?48:60,Math.floor(640/[...name].length))}px ${F}`;x.fillText(name,60,ey+(img?60:66));
   if(!img){
   // flags
   const L=740,R=1140,gy=330,ph=290,fw=56,gap=(R-L-fw*6)/5;
@@ -347,15 +347,15 @@ const drawCard=async(key,label,name,order,EN,CH,verse,arch,deck,cd)=>{
     x.clip();const k=4;x.drawImage(img,k,k,img.width-2*k,img.height-2*k,-cw/2,-ch/2,cw,ch);x.restore();
   }
   if(img){
-    let my=ey+60+46;
+    let my=ey+60+40;
     const meta=(lab,val)=>{x.font=`900 17px ${F}`;x.fillStyle='#a6a6ad';x.fillText(lab,62,my);const lw=x.measureText(lab).width+14;x.font=`900 21px ${F}`;x.fillStyle='#fff';const ls=wrap(x,val,630-lw).slice(0,2);ls.forEach((l,i)=>x.fillText(l,62+lw,my+i*29));my+=ls.length*29+6;};
     meta('アーキタイプ',arch);meta('代表デッキ',deck);
     let y=my+22;
     if(vl.length){
-      x.font=`700 21px ${F}`;const lines=[];vl.forEach(l=>lines.push(...wrapc(x,l,650)));
-      const sh=lines.slice(0,5),lh=34;
-      {const bh=(sh.length-1)*lh+30,seg=bh/order.length;order.forEach((a,i)=>{x.fillStyle=HEX[a];x.fillRect(60,y-23+seg*i,5,Math.ceil(seg))})}
-      x.fillStyle='#fff';sh.forEach(l=>{x.fillText(l,82,y);y+=lh});
+      const lines=[];vl.forEach(l=>{let f=24;x.font=`700 ${f}px ${F}`;while(x.measureText(l).width>650&&f>21){f--;x.font=`700 ${f}px ${F}`}if(x.measureText(l).width<=650){lines.push([l,f])}else{x.font=`700 24px ${F}`;wrapc(x,l,650).forEach(t=>lines.push([t,24]))}});window.__vlines=lines.length;
+      const sh=lines.slice(0,5),lh=36;
+      {const bh=(sh.length-1)*lh+32,seg=bh/order.length;order.forEach((a,i)=>{x.fillStyle=HEX[a];x.fillRect(60,y-25+seg*i,5,Math.ceil(seg))})}
+      x.fillStyle='#fff';sh.forEach(([t,f])=>{x.font=`700 ${f}px ${F}`;x.fillText(t,82,y);y+=lh});window.__vlast=y-lh;
     }
   }else{
   // verse
@@ -404,7 +404,7 @@ const show=()=>{
   $('sc').innerHTML=ATTR.map(([a,c,th])=>{const p=Math.round(sc[a]*100);return `<div class="row"><b>${a}</b><div class="trk" style="--c:var(${c})"><i style="width:${p}%"></i><s style="left:${th*100}%"></s></div><span>${p}%</span></div>`}).join('');
   document.querySelectorAll('.flag').forEach(f=>{const on=key.includes(f.dataset.a);f.classList.toggle('off',!on);f.classList.toggle('on',on)});
   shareText=`風林火山属性診断の結果、私は【${label}】${name}でした。`;
-  const postUrl=TOP?BASE+'r/'+slugOf(label)+'.html?v=13':SITE;
+  const postUrl=TOP?BASE+'r/'+slugOf(label)+'.html?v=14':SITE;
   const tweet=tweetText=`風林火山属性診断の結果、私は【${label}】${name}でした。\n${postUrl}\n#デュエマ #風林火山属性診断`;
   $('post').href='https://x.com/intent/post?text='+encodeURIComponent(tweet);
   $('save').hidden=!TOP;
